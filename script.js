@@ -46,30 +46,4 @@
   }).on('mouseleave focusout', startSlideshow);
   startSlideshow();
 
-  var artworkModal = $('#artwork-modal');
-
-  $(document).on('click', '.artwork-item', function () {
-    var item = $(this);
-    $('#artwork-modal-image').attr({
-      src: item.find('img').attr('src'),
-      alt: item.find('img').attr('alt')
-    });
-    $('#artwork-modal-title').text(item.data('title'));
-    $('#artwork-modal-description').text(item.data('description'));
-    artworkModal.removeAttr('hidden');
-    $('body').css('overflow', 'hidden');
-    $('.artwork-modal-close').trigger('focus');
-  });
-
-  function closeArtworkModal() {
-    artworkModal.attr('hidden', true);
-    $('body').css('overflow', '');
-  }
-
-  $(document).on('click', '[data-close-artwork]', closeArtworkModal);
-  $(document).on('keydown', function (event) {
-    if (event.key === 'Escape' && !artworkModal.is('[hidden]')) {
-      closeArtworkModal();
-    }
-  });
 })(jQuery);
